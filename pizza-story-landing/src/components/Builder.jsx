@@ -14,11 +14,14 @@ const ingredients = [
     { id: 'onions', name: 'Crystal Onions', details: 'Caramelized to sweet perfection', icon: '🧅' },
 ];
 
+import useSoundEffect from '../hooks/useSoundEffect';
+
 const Builder = () => {
     const [selectedIngredients, setSelectedIngredients] = useState([]);
     const [price, setPrice] = useState(0);
     const sectionRef = useRef(null);
     const basePrice = 45;
+    const playSound = useSoundEffect();
 
     useEffect(() => {
         gsap.fromTo(sectionRef.current,
@@ -48,6 +51,7 @@ const Builder = () => {
     }, [selectedIngredients]);
 
     const toggleIngredient = (id) => {
+        playSound('select');
         setSelectedIngredients(prev =>
             prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]
         );
@@ -77,6 +81,7 @@ const Builder = () => {
                         <div
                             key={ing.id}
                             onClick={() => toggleIngredient(ing.id)}
+                            onMouseEnter={() => playSound('hover')}
                             className={`
                                 group relative flex items-center justify-between p-6 rounded-[1.5rem] cursor-pointer transition-all duration-500 border
                                 ${selectedIngredients.includes(ing.id)
@@ -147,10 +152,10 @@ const Builder = () => {
                             {selectedIngredients.map((id) => (
                                 <motion.div
                                     key={id}
-                                    initial={{ opacity: 0, scale: 2, rotate: 90, filter: "blur(20px)" }}
-                                    animate={{ opacity: 1, scale: 1, rotate: 0, filter: "blur(0px)" }}
-                                    exit={{ opacity: 0, scale: 0.5, rotate: -90, filter: "blur(20px)" }}
-                                    transition={{ type: "spring", stiffness: 80, damping: 20 }}
+                                    initial={{ opacity: 0, y: -100, scale: 1.5, rotate: Math.random() * 90 - 45 }}
+                                    animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+                                    exit={{ opacity: 0, scale: 0.5, rotate: 90, filter: "blur(10px)" }}
+                                    transition={{ type: "spring", stiffness: 120, damping: 12 }}
                                     className="absolute inset-0 pointer-events-none"
                                 >
                                     {[...Array(15)].map((_, i) => (

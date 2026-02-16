@@ -135,24 +135,36 @@ const MainSequence = () => {
                 const start = stage.frameRange[0];
                 const end = stage.frameRange[1];
                 const duration = end - start;
-                const transition = Math.max(5, duration * 0.2); // Smooth transition duration
+                const transition = Math.max(8, duration * 0.25); // Smoother, longer transition
+
+                // Parallax Effect: Move text slightly UP as we scroll down
+                masterTl.fromTo(`.stage-item-${i}`,
+                    { y: 100 },
+                    { y: -100, ease: "none", duration: duration },
+                    start
+                );
 
                 // Enter animation
-                masterTl.to(`.stage-item-${i}`, {
+                masterTl.fromTo(`.stage-item-${i}`, {
+                    autoAlpha: 0,
+                    scale: 0.9,
+                    filter: "blur(15px)",
+                    x: stage.side === 'left' ? -50 : 50
+                }, {
                     autoAlpha: 1,
+                    scale: 1,
                     x: 0,
-                    y: 0,
                     filter: "blur(0px)",
                     duration: transition,
-                    ease: "power2.out"
+                    ease: "power3.out"
                 }, start);
 
                 // Exit animation
                 masterTl.to(`.stage-item-${i}`, {
                     autoAlpha: 0,
-                    x: stage.side === 'left' ? 100 : -100,
-                    y: -30,
+                    scale: 1.1,
                     filter: "blur(20px)",
+                    // y is handled by parallax tween
                     duration: transition,
                     ease: "power2.in"
                 }, end - transition);
