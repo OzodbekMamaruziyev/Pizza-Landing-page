@@ -1,0 +1,190 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Sparkles, ShoppingBag, FlaskConical, Zap, Droplets } from 'lucide-react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const ingredients = [
+    { id: 'pepperoni', name: 'Artisan Salami', details: 'Aged 45 days, spiced with Calabrian chili', icon: '🥓' },
+    { id: 'mushrooms', name: 'Forest Fungi', details: 'Wild-harvested, sautéed in garlic butter', icon: '🍄' },
+    { id: 'peppers', name: 'Flame Red Peppers', details: 'Char-grilled over oaken embers', icon: '🫑' },
+    { id: 'olives', name: 'Estate Olives', details: 'Cold-pressed storage, hint of lemon', icon: '🫒' },
+    { id: 'onions', name: 'Crystal Onions', details: 'Caramelized to sweet perfection', icon: '🧅' },
+];
+
+const Builder = () => {
+    const [selectedIngredients, setSelectedIngredients] = useState([]);
+    const [price, setPrice] = useState(0);
+    const sectionRef = useRef(null);
+    const basePrice = 45;
+
+    useEffect(() => {
+        gsap.fromTo(sectionRef.current,
+            { opacity: 0 },
+            {
+                opacity: 1,
+                scrollTrigger: {
+                    trigger: sectionRef.current,
+                    start: "top center",
+                    end: "top top",
+                    scrub: true,
+                }
+            }
+        );
+    }, []);
+
+    useEffect(() => {
+        const targetPrice = basePrice + (selectedIngredients.length * 8.5);
+        gsap.to({ val: price }, {
+            val: targetPrice,
+            duration: 1,
+            ease: "expo.out",
+            onUpdate: function () {
+                setPrice(this.targets()[0].val);
+            }
+        });
+    }, [selectedIngredients]);
+
+    const toggleIngredient = (id) => {
+        setSelectedIngredients(prev =>
+            prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]
+        );
+    };
+
+    return (
+        <section ref={sectionRef} className="min-h-screen w-full bg-black flex flex-col lg:flex-row items-center justify-between px-10 md:px-32 py-32 relative overflow-hidden">
+            {/* Background Texture & Light */}
+            <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-pizza-reddish/5 blur-[200px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none z-0"></div>
+            <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-pizza-gold/5 blur-[150px] rounded-full translate-y-1/2 -translate-x-1/2 pointer-events-none z-0"></div>
+
+
+
+            <div className="w-full lg:w-1/2 z-10">
+                <div className="flex items-center gap-4 text-pizza-reddish mb-10 group">
+                    <FlaskConical className="w-6 h-6 animate-pulse" />
+                    <span className="text-xs font-bold uppercase tracking-[0.6em]">Laboratory of Flavor</span>
+                </div>
+
+                <h2 className="text-6xl md:text-[8rem] font-display font-bold text-white mb-12 leading-[0.85] tracking-tighter uppercase">
+                    CRAFT YOUR<br />
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-gray-500 italic font-serif lowercase pr-10">legacy.</span>
+                </h2>
+
+                <div className="space-y-4 max-w-2xl">
+                    {ingredients.map((ing) => (
+                        <div
+                            key={ing.id}
+                            onClick={() => toggleIngredient(ing.id)}
+                            className={`
+                                group relative flex items-center justify-between p-6 rounded-[1.5rem] cursor-pointer transition-all duration-500 border
+                                ${selectedIngredients.includes(ing.id)
+                                    ? 'bg-white text-black border-white shadow-[0_0_50px_rgba(255,255,255,0.1)]'
+                                    : 'bg-black/40 text-gray-400 border-white/5 hover:border-white/20 hover:bg-white/5'}
+                            `}
+                        >
+                            <div className="flex items-center gap-6">
+                                <span className={`text-4xl transition-transform duration-500 ${selectedIngredients.includes(ing.id) ? 'scale-110 rotate-6' : 'group-hover:rotate-12 grayscale'}`}>{ing.icon}</span>
+                                <div>
+                                    <h4 className="text-xl font-bold tracking-tight mb-1">{ing.name}</h4>
+                                    <p className={`text-xs ${selectedIngredients.includes(ing.id) ? 'text-black/60' : 'text-gray-600'} font-serif italic`}>
+                                        {ing.details}
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className={`w-12 h-12 rounded-full border flex items-center justify-center transition-all duration-500 ${selectedIngredients.includes(ing.id) ? 'border-black bg-black text-white' : 'border-white/10'}`}>
+                                {selectedIngredients.includes(ing.id) ? <Zap className="w-5 h-5 fill-current" /> : <div className="w-1.5 h-1.5 rounded-full bg-white/10"></div>}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+
+                <div className="mt-16 flex items-center gap-12">
+                    <button className="magnetic group relative flex items-center gap-6 bg-pizza-reddish text-white px-10 py-5 rounded-full text-xl font-bold transition-all hover:scale-105 active:scale-95 overflow-hidden">
+                        <span className="relative z-10 flex items-center gap-4">
+                            <ShoppingBag className="w-6 h-6" />
+                            Seal the Recipe
+                        </span>
+                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
+                    </button>
+
+                    <div className="flex flex-col">
+                        <span className="text-[9px] uppercase tracking-[0.6em] text-gray-600 mb-2 font-black">Investment</span>
+                        <span className="text-4xl font-display font-bold text-pizza-gold tracking-tighter">
+                            ${price.toFixed(2)}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            {/* Premium Interactive Pizza Display */}
+            <div className="w-full lg:w-1/2 flex items-center justify-center mt-32 lg:mt-0 relative h-screen lg:h-auto">
+                <div className="relative w-[300px] h-[300px] md:w-[650px] md:h-[650px]">
+                    {/* Atmospheric Effects */}
+                    <div className="absolute -inset-20 border border-white/5 rounded-full animate-[spin_60s_linear_infinite]"></div>
+                    <div className="absolute -inset-10 border border-pizza-reddish/10 rounded-full animate-[spin_40s_linear_infinite_reverse]"></div>
+                    <div className="absolute inset-0 bg-gradient-to-tr from-pizza-reddish/10 to-transparent rounded-full animate-pulse"></div>
+
+                    <motion.div
+                        layout
+                        className="absolute inset-0 rounded-full shadow-[0_0_150px_rgba(0,0,0,1)] flex items-center justify-center overflow-hidden bg-cover bg-center border-[20px] border-[#080808] ring-1 ring-white/10"
+                        style={{
+                            backgroundImage: 'url(/assets/sequence/ezgif-frame-230.jpg)',
+                            filter: 'contrast(1.15) brightness(1.05) saturate(1.1)',
+                        }}
+                    >
+                        {/* Dramatic Vignette & Texture */}
+                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_40%,black_100%)] opacity-60"></div>
+                        <div className="absolute inset-0 bg-gradient-to-tr from-black/40 via-transparent to-white/5 pointer-events-none"></div>
+
+                        {/* Top Lens Flare / Gloss */}
+                        <div className="absolute top-0 left-1/4 w-1/2 h-1/4 bg-white/5 blur-3xl -rotate-45 pointer-events-none"></div>
+
+
+                        <AnimatePresence>
+                            {selectedIngredients.map((id) => (
+                                <motion.div
+                                    key={id}
+                                    initial={{ opacity: 0, scale: 2, rotate: 90, filter: "blur(20px)" }}
+                                    animate={{ opacity: 1, scale: 1, rotate: 0, filter: "blur(0px)" }}
+                                    exit={{ opacity: 0, scale: 0.5, rotate: -90, filter: "blur(20px)" }}
+                                    transition={{ type: "spring", stiffness: 80, damping: 20 }}
+                                    className="absolute inset-0 pointer-events-none"
+                                >
+                                    {[...Array(15)].map((_, i) => (
+                                        <span
+                                            key={i}
+                                            className="absolute text-4xl md:text-6xl filter drop-shadow-[0_15px_15px_rgba(0,0,0,0.6)]"
+                                            style={{
+                                                top: `${50 + Math.sin(i * 24 * Math.PI / 180) * (30 + Math.random() * 12)}%`,
+                                                left: `${50 + Math.cos(i * 24 * Math.PI / 180) * (30 + Math.random() * 12)}%`,
+                                                transform: `translate(-50%, -50%) rotate(${i * 24 + Math.random() * 360}deg)`
+                                            }}
+                                        >
+                                            {ingredients.find(item => item.id === id)?.icon}
+                                        </span>
+                                    ))}
+                                </motion.div>
+                            ))}
+                        </AnimatePresence>
+                    </motion.div>
+
+                    {/* HUD Scan Line for Builder */}
+                    <div className="absolute top-1/2 left-0 w-full h-[2px] bg-pizza-reddish/30 z-20 pointer-events-none animate-[scan_4s_ease-in-out_infinite] shadow-[0_0_15px_rgba(227,24,55,0.5)]"></div>
+                </div>
+            </div>
+
+
+            <style>{`
+                @keyframes scan {
+                    0%, 100% { transform: translateY(-300px); opacity: 0; }
+                    50% { transform: translateY(300px); opacity: 1; }
+                }
+            `}</style>
+        </section >
+    );
+};
+
+export default Builder;
