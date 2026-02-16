@@ -100,14 +100,14 @@ const Hero = () => {
 
             <div className="z-20 parallax-title">
 
-                <p ref={subtitleRef} className="text-pizza-gold font-display text-sm md:text-lg uppercase tracking-[0.6em] mb-8 font-black flex items-center gap-6">
-                    <span className="w-16 h-[1px] bg-pizza-gold/30"></span>
+                <p ref={subtitleRef} className="text-pizza-gold font-display text-xs md:text-lg uppercase tracking-[0.4em] md:tracking-[0.6em] mb-4 md:mb-8 font-black flex items-center gap-4 md:gap-6">
+                    <span className="w-8 md:w-16 h-[1px] bg-pizza-gold/30"></span>
                     The 2026 Collection
                 </p>
 
-                <h1 ref={titleRef} className="text-[10rem] md:text-[16rem] font-display font-black text-white leading-[0.8] tracking-tighter mb-12 overflow-hidden uppercase">
+                <h1 ref={titleRef} className="text-[4rem] sm:text-[6rem] md:text-[10rem] lg:text-[16rem] font-display font-black text-white leading-[0.9] md:leading-[0.8] tracking-tighter mb-8 md:mb-12 overflow-hidden uppercase">
                     {splitText("PIZZA")}<br />
-                    <span className="text-transparent border-t-0 bg-clip-text bg-gradient-to-r from-pizza-reddish to-pizza-gold italic ml-[0.05em] font-serif pr-10">
+                    <span className="text-transparent border-t-0 bg-clip-text bg-gradient-to-r from-pizza-reddish to-pizza-gold italic ml-[0.05em] font-serif pr-4 md:pr-10">
                         {splitText("STORY.")}
                     </span>
                 </h1>

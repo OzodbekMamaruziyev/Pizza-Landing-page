@@ -224,19 +224,19 @@ const MainSequence = () => {
                                 ${stage.side === 'left' ? 'items-start text-left left-10 md:left-40' : 'items-end text-right right-10 md:right-40'}`}
                         >
 
-                            <div className={`flex items-center gap-4 text-pizza-reddish mb-8 ${stage.side === 'right' ? 'flex-row-reverse' : ''}`}>
-                                <div className="p-4 bg-pizza-black/40 backdrop-blur-md border border-pizza-reddish/30 rounded-2xl shadow-xl">
+                            <div className={`flex items-center gap-4 text-pizza-reddish mb-4 md:mb-8 ${stage.side === 'right' ? 'flex-row-reverse' : ''}`}>
+                                <div className="p-3 md:p-4 bg-pizza-black/40 backdrop-blur-md border border-pizza-reddish/30 rounded-2xl shadow-xl">
                                     {stage.icon}
                                 </div>
                                 <div className="flex flex-col">
-                                    <span className="text-xs font-black uppercase tracking-[0.4em] text-pizza-gold">{stage.subtitle}</span>
+                                    <span className="text-[10px] md:text-xs font-black uppercase tracking-[0.2em] md:tracking-[0.4em] text-pizza-gold">{stage.subtitle}</span>
                                     <div className="h-px w-full bg-pizza-reddish/30 mt-1"></div>
                                 </div>
                             </div>
-                            <h2 className="text-7xl md:text-[10rem] font-display font-bold text-white mb-8 leading-[0.85] italic uppercase tracking-tighter drop-shadow-2xl">
+                            <h2 className="text-5xl sm:text-7xl md:text-[10rem] font-display font-bold text-white mb-4 md:mb-8 leading-[0.9] md:leading-[0.85] italic uppercase tracking-tighter drop-shadow-2xl text-shadow-lg">
                                 {stage.title}
                             </h2>
-                            <p className={`text-2xl md:text-3xl text-gray-400 font-serif italic leading-relaxed max-w-xl ${stage.side === 'right' ? 'text-right' : 'text-left'} drop-shadow-lg`}>
+                            <p className={`text-lg sm:text-2xl md:text-3xl text-gray-400 font-serif italic leading-relaxed max-w-xs md:max-w-xl ${stage.side === 'right' ? 'text-right' : 'text-left'} drop-shadow-lg bg-black/20 md:bg-transparent backdrop-blur-sm md:backdrop-blur-none p-2 md:p-0 rounded-lg`}>
                                 "{stage.description}"
                             </p>
                         </div>

@@ -58,66 +58,66 @@ const Builder = () => {
     };
 
     return (
-        <section ref={sectionRef} className="min-h-screen w-full bg-black flex flex-col lg:flex-row items-center justify-between px-10 md:px-32 py-32 relative overflow-hidden">
+        <section ref={sectionRef} className="min-h-screen w-full bg-black flex flex-col lg:flex-row items-center justify-between px-6 md:px-32 py-20 md:py-32 relative overflow-hidden">
             {/* Background Texture & Light */}
-            <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-pizza-reddish/5 blur-[200px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none z-0"></div>
-            <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-pizza-gold/5 blur-[150px] rounded-full translate-y-1/2 -translate-x-1/2 pointer-events-none z-0"></div>
+            <div className="absolute top-0 right-0 w-[500px] md:w-[800px] h-[500px] md:h-[800px] bg-pizza-reddish/5 blur-[100px] md:blur-[200px] rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none z-0"></div>
+            <div className="absolute bottom-0 left-0 w-[400px] md:w-[600px] h-[400px] md:h-[600px] bg-pizza-gold/5 blur-[100px] md:blur-[150px] rounded-full translate-y-1/2 -translate-x-1/2 pointer-events-none z-0"></div>
 
 
 
-            <div className="w-full lg:w-1/2 z-10">
-                <div className="flex items-center gap-4 text-pizza-reddish mb-10 group">
-                    <FlaskConical className="w-6 h-6 animate-pulse" />
-                    <span className="text-xs font-bold uppercase tracking-[0.6em]">Laboratory of Flavor</span>
+            <div className="w-full lg:w-1/2 z-10 order-2 lg:order-1 mt-10 lg:mt-0">
+                <div className="flex items-center gap-4 text-pizza-reddish mb-6 md:mb-10 group">
+                    <FlaskConical className="w-5 h-5 md:w-6 md:h-6 animate-pulse" />
+                    <span className="text-[10px] md:text-xs font-bold uppercase tracking-[0.4em] md:tracking-[0.6em]">Laboratory of Flavor</span>
                 </div>
 
-                <h2 className="text-6xl md:text-[8rem] font-display font-bold text-white mb-12 leading-[0.85] tracking-tighter uppercase">
+                <h2 className="text-5xl sm:text-7xl md:text-[8rem] font-display font-bold text-white mb-8 md:mb-12 leading-[0.9] md:leading-[0.85] tracking-tighter uppercase">
                     CRAFT YOUR<br />
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-200 to-gray-500 italic font-serif lowercase pr-10">legacy.</span>
                 </h2>
 
-                <div className="space-y-4 max-w-2xl">
+                <div className="space-y-3 md:space-y-4 max-w-2xl">
                     {ingredients.map((ing) => (
                         <div
                             key={ing.id}
                             onClick={() => toggleIngredient(ing.id)}
                             onMouseEnter={() => playSound('hover')}
                             className={`
-                                group relative flex items-center justify-between p-6 rounded-[1.5rem] cursor-pointer transition-all duration-500 border
+                                group relative flex items-center justify-between p-4 md:p-6 rounded-[1.5rem] cursor-pointer transition-all duration-500 border
                                 ${selectedIngredients.includes(ing.id)
                                     ? 'bg-white text-black border-white shadow-[0_0_50px_rgba(255,255,255,0.1)]'
                                     : 'bg-black/40 text-gray-400 border-white/5 hover:border-white/20 hover:bg-white/5'}
                             `}
                         >
-                            <div className="flex items-center gap-6">
-                                <span className={`text-4xl transition-transform duration-500 ${selectedIngredients.includes(ing.id) ? 'scale-110 rotate-6' : 'group-hover:rotate-12 grayscale'}`}>{ing.icon}</span>
+                            <div className="flex items-center gap-4 md:gap-6">
+                                <span className={`text-2xl md:text-4xl transition-transform duration-500 ${selectedIngredients.includes(ing.id) ? 'scale-110 rotate-6' : 'group-hover:rotate-12 grayscale'}`}>{ing.icon}</span>
                                 <div>
-                                    <h4 className="text-xl font-bold tracking-tight mb-1">{ing.name}</h4>
-                                    <p className={`text-xs ${selectedIngredients.includes(ing.id) ? 'text-black/60' : 'text-gray-600'} font-serif italic`}>
+                                    <h4 className="text-lg md:text-xl font-bold tracking-tight mb-1">{ing.name}</h4>
+                                    <p className={`text-[10px] md:text-xs ${selectedIngredients.includes(ing.id) ? 'text-black/60' : 'text-gray-600'} font-serif italic max-w-[200px] md:max-w-none`}>
                                         {ing.details}
                                     </p>
                                 </div>
                             </div>
 
-                            <div className={`w-12 h-12 rounded-full border flex items-center justify-center transition-all duration-500 ${selectedIngredients.includes(ing.id) ? 'border-black bg-black text-white' : 'border-white/10'}`}>
-                                {selectedIngredients.includes(ing.id) ? <Zap className="w-5 h-5 fill-current" /> : <div className="w-1.5 h-1.5 rounded-full bg-white/10"></div>}
+                            <div className={`w-10 h-10 md:w-12 md:h-12 rounded-full border flex items-center justify-center transition-all duration-500 ${selectedIngredients.includes(ing.id) ? 'border-black bg-black text-white' : 'border-white/10'}`}>
+                                {selectedIngredients.includes(ing.id) ? <Zap className="w-4 h-4 md:w-5 md:h-5 fill-current" /> : <div className="w-1.5 h-1.5 rounded-full bg-white/10"></div>}
                             </div>
                         </div>
                     ))}
                 </div>
 
-                <div className="mt-16 flex items-center gap-12">
-                    <button className="magnetic group relative flex items-center gap-6 bg-pizza-reddish text-white px-10 py-5 rounded-full text-xl font-bold transition-all hover:scale-105 active:scale-95 overflow-hidden">
+                <div className="mt-12 md:mt-16 flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                    <button className="magnetic group relative w-full md:w-auto flex items-center justify-center gap-6 bg-pizza-reddish text-white px-8 md:px-10 py-4 md:py-5 rounded-full text-lg md:text-xl font-bold transition-all hover:scale-105 active:scale-95 overflow-hidden">
                         <span className="relative z-10 flex items-center gap-4">
-                            <ShoppingBag className="w-6 h-6" />
+                            <ShoppingBag className="w-5 h-5 md:w-6 md:h-6" />
                             Seal the Recipe
                         </span>
                         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700"></div>
                     </button>
 
-                    <div className="flex flex-col">
+                    <div className="flex flex-col items-center md:items-start">
                         <span className="text-[9px] uppercase tracking-[0.6em] text-gray-600 mb-2 font-black">Investment</span>
-                        <span className="text-4xl font-display font-bold text-pizza-gold tracking-tighter">
+                        <span className="text-3xl md:text-4xl font-display font-bold text-pizza-gold tracking-tighter">
                             ${price.toFixed(2)}
                         </span>
                     </div>
@@ -125,13 +125,15 @@ const Builder = () => {
             </div>
 
             {/* Premium Interactive Pizza Display */}
-            <div className="w-full lg:w-1/2 flex items-center justify-center mt-32 lg:mt-0 relative h-screen lg:h-auto">
-                <div className="relative w-[300px] h-[300px] md:w-[650px] md:h-[650px]">
+            <div className="w-full lg:w-1/2 flex items-center justify-center order-1 lg:order-2 mb-10 lg:mb-0 relative py-12 lg:h-auto">
+                <div className="relative w-[280px] h-[280px] sm:w-[400px] sm:h-[400px] md:w-[650px] md:h-[650px]">
                     {/* Atmospheric Effects */}
-                    <div className="absolute -inset-20 border border-white/5 rounded-full animate-[spin_60s_linear_infinite]"></div>
-                    <div className="absolute -inset-10 border border-pizza-reddish/10 rounded-full animate-[spin_40s_linear_infinite_reverse]"></div>
+                    <div className="absolute -inset-10 md:-inset-20 border border-white/5 rounded-full animate-[spin_60s_linear_infinite]"></div>
+                    <div className="absolute -inset-5 md:-inset-10 border border-pizza-reddish/10 rounded-full animate-[spin_40s_linear_infinite_reverse]"></div>
                     <div className="absolute inset-0 bg-gradient-to-tr from-pizza-reddish/10 to-transparent rounded-full animate-pulse"></div>
 
+                    {/* Lens Flare - Only on larger screens specifically placed */}
+                    <div className="absolute top-0 left-1/4 w-1/2 h-1/4 bg-white/5 blur-3xl -rotate-45 pointer-events-none hidden md:block"></div>
                     <motion.div
                         layout
                         className="absolute inset-0 rounded-full shadow-[0_0_150px_rgba(0,0,0,1)] flex items-center justify-center overflow-hidden bg-cover bg-center border-[20px] border-[#080808] ring-1 ring-white/10"

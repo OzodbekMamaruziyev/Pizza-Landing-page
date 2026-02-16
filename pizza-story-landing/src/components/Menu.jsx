@@ -45,22 +45,22 @@ const Menu = () => {
 
 
             <div className="max-w-[1400px] mx-auto">
-                <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-32 gap-12 border-b border-white/5 pb-20">
+                <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-20 md:mb-32 gap-8 md:gap-12 border-b border-white/5 pb-12 md:pb-20">
                     <div className="max-w-3xl">
-                        <div className="flex items-center gap-3 text-pizza-gold mb-6">
-                            <ShieldCheck className="w-5 h-5" />
-                            <span className="text-xs font-bold uppercase tracking-[0.6em]">Authentic Certification</span>
+                        <div className="flex items-center gap-3 text-pizza-gold mb-4 md:mb-6">
+                            <ShieldCheck className="w-4 h-4 md:w-5 md:h-5" />
+                            <span className="text-[10px] md:text-xs font-bold uppercase tracking-[0.4em] md:tracking-[0.6em]">Authentic Certification</span>
                         </div>
-                        <h2 className="text-8xl md:text-[10rem] font-display font-bold text-white leading-[0.85] tracking-tighter mb-8">
+                        <h2 className="text-5xl sm:text-7xl md:text-[8rem] lg:text-[10rem] font-display font-bold text-white leading-[0.9] md:leading-[0.85] tracking-tighter mb-6 md:mb-8">
                             LA COLLECTION<br />
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-pizza-gold to-white italic">PRIVÉE.</span>
                         </h2>
                     </div>
                     <div className="flex flex-col items-start lg:items-end gap-6">
-                        <p className="text-gray-500 font-serif italic text-xl max-w-sm lg:text-right">
+                        <p className="text-gray-500 font-serif italic text-lg md:text-xl max-w-sm lg:text-right">
                             "A premium collection featuring only the finest and most exclusive ingredients."
                         </p>
-                        <button className="group flex items-center gap-4 text-white font-bold uppercase tracking-widest text-sm py-4 px-10 border border-white/10 rounded-full hover:bg-white hover:text-black transition-all duration-500">
+                        <button className="group flex items-center gap-4 text-white font-bold uppercase tracking-widest text-xs md:text-sm py-3 md:py-4 px-8 md:px-10 border border-white/10 rounded-full hover:bg-white hover:text-black transition-all duration-500">
                             Explore Archive <ArrowUpRight className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                         </button>
                     </div>

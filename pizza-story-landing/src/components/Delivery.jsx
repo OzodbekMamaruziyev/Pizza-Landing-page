@@ -55,7 +55,7 @@ const Delivery = () => {
                         <Navigation className="w-12 h-12 text-pizza-reddish animate-pulse" />
                     </div>
                 </div>
-                <h2 className="text-8xl md:text-[120px] font-display font-bold text-white mb-10 tracking-tighter uppercase">
+                <h2 className="text-5xl sm:text-7xl md:text-[120px] font-display font-bold text-white mb-6 md:mb-10 tracking-tighter uppercase leading-[0.9] md:leading-none">
                     PRECISION<br />
                     <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-gray-500 to-white">VELOCITY.</span>
                 </h2>
